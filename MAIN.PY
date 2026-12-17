@@ -6,13 +6,13 @@ from datetime import datetime
 
 
 BG = "#F4F6FA"
-WHITE = "#FFFFFF"
-INK = "#30363F"
+WHITE = "#F3F5F6"
+INK = "#31B023"
 MUTED = "#7D899E"
-PURPLE = "#6C63B5"
+PURPLE = "#0D0545"
 PALE_PURPLE = "#F0EEFF"
 GREEN = "#6EA62A"
-RED = "#C64B4B"
+RED = "#770D0D"
 LINE = "#E8EBF2"
 FONT = "Helvetica"
 
@@ -25,14 +25,14 @@ class SendiApp:
         self.root.minsize(1000, 680)
         self.root.configure(bg=BG)
 
-        self.balance = 2480.50
+        self.balance = 5020.50
         self.balance_visible = True
         self.active_page = "Overview"
         self.transactions = [
-            {"name": "Amina Yusuf", "detail": "Money sent · Today, 10:42 AM", "amount": -85.00, "icon": "AY"},
-            {"name": "Fresh Mart", "detail": "Groceries · Today, 9:18 AM", "amount": -42.75, "icon": "FM"},
+            {"name": "Benjamin Hammond", "detail": "Money sent · Today, 10:42 AM", "amount": -85.00, "icon": "BH"},
+            {"name": "Alfred Hammond", "detail": "Groceries · Today, 9:18 AM", "amount": -42.75, "icon": "AH"},
             {"name": "Salary payment", "detail": "Money received · Yesterday", "amount": 1250.00, "icon": "SP"},
-            {"name": "Daniel Okoro", "detail": "Money received · Yesterday", "amount": 120.00, "icon": "DO"},
+            {"name": "Daniel Osei", "detail": "Money received · Yesterday", "amount": 120.00, "icon": "DO"},
             {"name": "City Water", "detail": "Bill payment · Nov 22", "amount": -18.40, "icon": "CW"},
         ]
 
@@ -170,7 +170,7 @@ class SendiApp:
         top = self.frame(balance_card, bg="#EFF2FA")
         top.pack(fill="x")
         self.label(top, "Available balance", bg="#EFF2FA", fg=MUTED, font=(FONT, 10)).pack(side="left")
-        self.label(top, "USD  •••• 4821", bg="#EFF2FA", fg=MUTED, font=(FONT, 9)).pack(side="right")
+        self.label(top, "GHS  •••• 4821", bg="#EFF2FA", fg=MUTED, font=(FONT, 9)).pack(side="right")
 
         amount_row = self.frame(balance_card, bg="#EFF2FA")
         amount_row.pack(fill="x", pady=(8, 18))
@@ -191,9 +191,9 @@ class SendiApp:
         summary = self.frame(self.content, bg=BG)
         summary.pack(fill="x", pady=18)
         stats = (
-            ("Money in", "$1,370.00", "+12.8% this month", GREEN),
-            ("Money out", "$824.65", "Across 14 payments", INK),
-            ("Saved this month", "$545.35", "Great progress!", PURPLE),
+            ("Money in", "₵1,370.00", "+12.8% this month", GREEN),
+            ("Money out", "₵824.65", "Across 14 payments", INK),
+            ("Saved this month", "₵545.35", "Great progress!", PURPLE),
         )
         for index, values in enumerate(stats):
             padx = (0, 8) if index == 0 else (8, 0) if index == 2 else 8
@@ -218,7 +218,7 @@ class SendiApp:
         chart.pack_propagate(False)
         self.label(chart, "Spending overview", font=(FONT, 12, "bold")).pack(anchor="w")
         self.label(chart, "Your weekly activity", fg=MUTED, font=(FONT, 9)).pack(anchor="w", pady=(5, 0))
-        self.label(chart, "$386.40", font=(FONT, 22, "bold")).pack(anchor="w", pady=(15, 0))
+        self.label(chart, "₵386.40", font=(FONT, 22, "bold")).pack(anchor="w", pady=(15, 0))
         self.label(chart, "spent this week", fg=MUTED, font=(FONT, 9)).pack(anchor="w")
 
         bars = self.frame(chart)
@@ -258,7 +258,7 @@ class SendiApp:
             amount = transaction["amount"]
             sign = "+" if amount >= 0 else "-"
             self.label(
-                row, f"{sign}${abs(amount):,.2f}",
+                row, f"{sign}₵{abs(amount):,.2f}",
                 fg=GREEN if amount >= 0 else INK, font=(FONT, 9, "bold"),
             ).pack(side="right")
 
@@ -291,7 +291,7 @@ class SendiApp:
         self.label(card, "Account settings", font=(FONT, 13, "bold")).pack(anchor="w")
         settings = (
             ("Profile", "Maya Johnson · maya@example.com"),
-            ("Wallet currency", "US Dollar (USD)"),
+            ("Wallet currency", "GHS (GHS)"),
             ("Security", "Your demo account is protected on this device"),
         )
         for title, detail in settings:
@@ -302,7 +302,7 @@ class SendiApp:
             tk.Frame(card, bg=LINE, height=1).pack(fill="x")
 
     def format_balance(self):
-        return f"${self.balance:,.2f}" if self.balance_visible else "••••••"
+        return f"₵{self.balance:,.2f}" if self.balance_visible else "••••••"
 
     def toggle_balance(self):
         self.balance_visible = not self.balance_visible
@@ -324,9 +324,9 @@ class SendiApp:
         ).pack(anchor="w", padx=28, pady=(0, 18))
 
         field_labels = {
-            "Send money": ("Recipient name", "Phone number", "Amount (USD)"),
-            "Pay a bill": ("Biller", "Account / reference", "Amount (USD)"),
-            "Add money": ("Payment method", "Amount (USD)"),
+            "Send money": ("Recipient name", "Phone number", "Amount (GHS)"),
+            "Pay a bill": ("Biller", "Account / reference", "Amount (GHS)"),
+            "Add money": ("Payment method", "Amount (GHS)"),
         }
         keys = {
             "Send money": ("name", "phone", "amount"),
@@ -360,7 +360,7 @@ class SendiApp:
             if amount <= 0:
                 error.config(text="Amount must be greater than zero.")
             elif amount > 100000:
-                error.config(text="For this demo, amounts must be $100,000 or less.")
+                error.config(text="For this demo, amounts must be ₵100,000 or less.")
             elif kind != "Add money" and amount > self.balance:
                 error.config(text="Not enough funds in your demo wallet.")
             elif not required["name"]:
@@ -374,7 +374,7 @@ class SendiApp:
                 dialog.destroy()
                 messagebox.showinfo(
                     "Demo complete",
-                    f"{kind} recorded locally for ${amount:,.2f}.\nNo real payment was made.",
+                    f"{kind} recorded locally for ₵{amount:,.2f}.\nNo real payment was made.",
                     parent=self.root,
                 )
 
