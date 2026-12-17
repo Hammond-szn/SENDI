@@ -25,6 +25,6 @@ and consistent.
 
 ## Demo behavior
 
-The app starts with a balance of $2,480.50 and five sample transactions.
+The app starts with a balance of ₵2,480.50 and five sample transactions.
 Adding money increases the balance. Sending money or paying a bill decreases it.
 The eye button hides or shows the balance.
